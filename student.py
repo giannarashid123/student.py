@@ -1,0 +1,100 @@
+ALL_COURSES = [
+    "Data Science",
+    "Software Engineering",
+    "DevOPS",
+    "Cyber Security",
+    "AI Engineering",
+    "High School Bootcamp",
+    "Product Design",
+    "Data Analytics",
+    "Data Analytics for HR Professionals",
+]
+
+ALL_GENDER = [
+    "Male",
+    "Female",
+]
+
+
+class Student:
+    student_count = 0
+    all_students = []
+
+    def __init__(
+        self, first_name, last_name, age, gender, student_id, course, instructor
+    ):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.age = age               
+        self.gender = gender         
+        self.course = course         
+        self.student_id = student_id
+        self.instructor = instructor
+
+        Student.student_count += 1
+        Student.all_students.append(self)
+
+    
+
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if 18+ :
+            self._age = value
+        else:
+            raise ValueError("Age must be 18 and above")
+
+    # -------------------- GENDER --------------------
+
+    @property
+    def gender(self):
+        return self._gender
+
+    @gender.setter
+    def gender(self, value):
+        if value in ALL_GENDER:
+            self._gender = value
+        else:
+            raise ValueError("Gender must be : Male, Female")
+
+    
+
+    @property
+    def course(self):
+        return self._course
+
+    @course.setter
+    def course(self, course):
+        if course in ALL_COURSES:
+            self._course = course
+        else:
+            raise ValueError("The course is not available")
+
+    
+
+    @property
+    def fullname(self):
+        return f"{self.first_name} {self.last_name}"
+
+    @property
+    def email(self):
+        return f"{self.first_name.lower()}.{self.last_name.lower()}@student.moringaschool.com"
+
+    @classmethod
+    def total_students(cls):
+        return f"The total number of students is: {cls.student_count}"
+
+    @classmethod
+    def student_list(cls):
+        return [f"{s.first_name} {s.last_name}" for s in cls.all_students]
+
+    @classmethod
+    def student_list_2(cls):
+        return [s.fullname for s in cls.all_students]
+
+    @staticmethod
+    def reverse_name(first_name, last_name):
+        return f"{last_name} {first_name}"
